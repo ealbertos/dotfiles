@@ -49,6 +49,11 @@ set -g mode-style "bg=#{@ctp_sapphire},fg=#{@ctp_base}"
 set -g base-index 0
 set -g renumber-windows on
 
+# Prefix (leader): Ctrl+b (default) and ^ alone (Shift+6)
+set -g prefix C-b
+unbind-key -T root C-^
+bind-key -T root ^ switch-client -T prefix
+
 # Fast window navigation without prefix.
 bind-key -n M-h previous-window
 bind-key -n M-l next-window
@@ -62,6 +67,11 @@ bind-key -n M-7 select-window -t 7
 bind-key -n M-8 select-window -t 8
 bind-key -n M-9 select-window -t 9
 bind-key -n M-0 select-window -t 0
+
+# New window: two panes, ~55% left / ~45% right
+bind-key -n M-n new-window \; \
+  split-window -h -p 45 \; \
+  select-pane -t 0
 
 # Clear pane (screen + scrollback) like Cmd+K
 bind-key -n M-k send-keys -R "clear" \; send-keys Enter \; run-shell "tmux clear-history"

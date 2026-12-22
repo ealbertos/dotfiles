@@ -51,5 +51,8 @@
             "before": ["<leader>", "e"],
             "commands": ["workbench.view.explorer"]
         }
-    ]
+    ],
+    "window.autoDetectColorScheme": false,
+    "git.blame.editorDecoration.enabled": true,
+    "gitlens.currentLine.enabled": false
 }

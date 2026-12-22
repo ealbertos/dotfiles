@@ -137,8 +137,40 @@ install_dotfiles () {
   done
 }
 
+install_config_files () {
+  info 'installing ~/.config dotfiles'
+
+  local overwrite_all=false backup_all=false skip_all=false
+  local config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+  if [ -f "$DOTFILES_ROOT/ghostty/config" ]
+  then
+    mkdir -p "$config_home/ghostty"
+    link_file "$DOTFILES_ROOT/ghostty/config" "$config_home/ghostty/config"
+  fi
+
+  if [ -f "$DOTFILES_ROOT/herdr/config.toml" ]
+  then
+    mkdir -p "$config_home/herdr"
+    link_file "$DOTFILES_ROOT/herdr/config.toml" "$config_home/herdr/config.toml"
+  fi
+
+  if [ -d "$DOTFILES_ROOT/nvim" ]
+  then
+    mkdir -p "$config_home"
+    link_file "$DOTFILES_ROOT/nvim" "$config_home/nvim"
+  fi
+
+  if [ -d "$DOTFILES_ROOT/yazi" ]
+  then
+    mkdir -p "$config_home"
+    link_file "$DOTFILES_ROOT/yazi" "$config_home/yazi"
+  fi
+}
+
 setup_gitconfig
 install_dotfiles
+install_config_files
 
 # If we're on a Mac, let's install and setup homebrew.
 if [ "$(uname -s)" == "Darwin" ]

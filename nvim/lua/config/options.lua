@@ -4,3 +4,6 @@
 
 -- Keep 8 lines visible above/below cursor when scrolling
 vim.opt.scrolloff = 8
+
+-- Reload buffers when changed on disk (e.g. git checkout, external edits)
+vim.o.autoread = true

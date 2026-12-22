@@ -9,26 +9,16 @@ vim.keymap.set("n", "<leader>p", function()
   })
 end, { desc = "Find Files (Project)" })
 
--- Go to definition using Rails conventions
-vim.keymap.set("n", "gd", function()
-  local word = vim.fn.expand("<cword>")
-  require("telescope.builtin").find_files({
-    search_file = word,
-    hidden = true,
-  })
-end, { desc = "Find Definition" })
+-- LSP status: <leader>cl or :LspInfo (Neovim 0.12 has no built-in :LspInfo)
+-- Grep (separate from LSP gr / gd, which Telescope extra maps to Telescope LSP pickers)
+vim.keymap.set("n", "<leader>sg", function()
+  require("telescope.builtin").grep_string()
+end, { desc = "Grep word under cursor" })
 
--- Smart gr: use grep for Ruby, LSP for others
-vim.keymap.set("n", "gr", function()
-  local filetype = vim.bo.filetype
-  if filetype == "ruby" or filetype == "eruby" then
-    -- Use grep for Ruby files
-    require("telescope.builtin").grep_string()
-  else
-    -- Use LSP for other languages
-    vim.lsp.buf.references()
-  end
-end, { desc = "Find References" })
+vim.keymap.set("n", "<leader>sf", function()
+  local word = vim.fn.expand("<cword>")
+  require("telescope.builtin").live_grep({ default_text = word })
+end, { desc = "Live grep word under cursor" })
 
 -- Open a new tab with a terminal
 vim.keymap.set("n", "<leader>tt", function()
@@ -84,6 +74,42 @@ vim.keymap.set("c", "<CR>", function()
   end
 end, { expr = true, noremap = true, desc = "Center after search" })
 
+-- Insert helpers for notes
+vim.keymap.set("n", "<leader>id", function()
+  vim.api.nvim_put({ "### " .. os.date("%Y-%m-%d") }, "l", true, true)
+end, { desc = "Insert today's date as h3 (ISO)" })
+
+vim.keymap.set("n", "<leader>it", function()
+  local tomorrow = os.date("%Y-%m-%d", os.time() + 86400)
+  vim.api.nvim_put({ "### " .. tomorrow }, "l", true, true)
+end, { desc = "Insert tomorrow's date as h3 (ISO)" })
+
+vim.keymap.set("n", "<leader>iy", function()
+  local yesterday = os.date("%Y-%m-%d", os.time() - 24 * 60 * 60)
+  vim.api.nvim_put({ "### " .. yesterday }, "l", true, true)
+end, { desc = "Insert yesterday's date as h3 (ISO)" })
+
+vim.keymap.set("n", "<leader>ic", function()
+  vim.api.nvim_put({ "- [ ] " }, "c", true, true)
+  vim.cmd("startinsert!")
+end, { desc = "Insert checkbox" })
+
+vim.keymap.set("n", "<leader>ip", function()
+  local text = vim.fn.getreg("+")
+  if text == "" then
+    text = vim.fn.getreg("*")
+  end
+  if text == "" then
+    vim.notify("Clipboard is empty", vim.log.levels.WARN)
+    return
+  end
+  local lines = vim.split(text:gsub("\r\n", "\n"):gsub("\r", "\n"), "\n", { plain = true })
+  local block = { "```" }
+  vim.list_extend(block, lines)
+  table.insert(block, "```")
+  vim.api.nvim_put(block, "l", true, true)
+end, { desc = "Insert clipboard as fenced code block" })
+
 -- Theme switchers
 vim.keymap.set("n", "<leader>uC", "<cmd>Telescope colorscheme<cr>", { desc = "Colorscheme picker" })
 
@@ -95,5 +121,5 @@ vim.keymap.set("n", "<leader>ut", function()
 end, { desc = "Toggle light/dark theme" })
 
 -- Fast vertical navigation
-vim.keymap.set("n", "<C-j>", "5j", { noremap = true, silent = true })
-vim.keymap.set("n", "<C-k>", "5k", { noremap = true, silent = true })
+vim.keymap.set("n", "<C-j>", "10j", { noremap = true, silent = true })
+vim.keymap.set("n", "<C-k>", "10k", { noremap = true, silent = true })

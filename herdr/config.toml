@@ -1,0 +1,63 @@
+onboarding = false
+# Herdr configuration (symlinked from ~/.config/herdr/config.toml)
+
+[keys]
+# prefix = "ctrl+b"  # default
+prefix = "^"
+
+# Tab navigation: prefix p/n plus Option+h/l (tmux M-h/M-l).
+previous_tab = ["prefix+p", "alt+h"]
+next_tab = ["prefix+n", "alt+l"]
+
+# Workspace navigation: Option+k/j (vim previous/next, same idea as tab h/l).
+previous_workspace = "alt+k"
+next_workspace = "alt+j"
+
+# Agent navigation: Option+u/i (next/previous).
+next_agent = "alt+u"
+previous_agent = "alt+i"
+
+# open worktree picker (unset by default). ^ Shift+o pairs with ^ Shift+g (new worktree).
+open_worktree = "prefix+shift+o"
+
+[[keys.command]]
+key = "prefix+shift+e"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.toggle"
+description = "nvim sidebar"
+
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "chmarax.herdr-nvim.pick-file"
+description = "open file from agent output"
+
+[experimental]
+pane_history = false
+
+[theme]
+name = "nord"
+auto_switch = false
+
+[ui.toast]
+delivery = "herdr"
+
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  ["state_icon", "workspace", "tab"],
+  ["agent", "state_text"],
+]
+
+# ChmaraX/herdr-gitview
+[[keys.command]]
+key = "cmd+shift+g"
+type = "plugin_action"
+command = "chmarax.gitview.toggle"   # sidebar in the current tab
+description = "git view sidebar"
+
+[[keys.command]]
+key = "cmd+g"
+type = "plugin_action"
+command = "chmarax.gitview.toggle-tab"   # dedicated gitview tab
+description = "git view tab"
