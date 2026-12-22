@@ -52,9 +52,9 @@ need_push () {
 }
 
 ruby_version() {
-  if (( $+commands[rbenv] ))
+  if (( $+commands[mise] ))
   then
-    echo "$(rbenv version | awk '{print $1}')"
+    mise current ruby 2>/dev/null
   fi
 
   if (( $+commands[rvm-prompt] ))

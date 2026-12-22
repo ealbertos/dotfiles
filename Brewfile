@@ -51,6 +51,7 @@ brew "lazygit"
 brew "libmaxminddb"
 brew "lua-language-server"
 brew "mailhog"
+brew "mise"
 brew "mysql"
 brew "neovim"
 brew "nginx", restart_service: :changed
@@ -62,7 +63,6 @@ brew "pcre"
 brew "protobuf-c"
 brew "sfcgal"
 brew "ruby-build"
-brew "rbenv"
 brew "redis", restart_service: :changed
 brew "ripgrep"
 brew "tmux"
@@ -78,6 +78,7 @@ cask "ghostty"
 cask "google-chrome"
 cask "hey-desktop", args: { appdir: "/Applications" }
 cask "istat-menus", args: { appdir: "/Applications" }
+cask "karabiner-elements"
 cask "keepingyouawake", args: { appdir: "/Applications" }
 cask "logi-options+", args: { appdir: "/Applications" }
 cask "macmediakeyforwarder"

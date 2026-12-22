@@ -155,6 +155,18 @@ install_config_files () {
     link_file "$DOTFILES_ROOT/herdr/config.toml" "$config_home/herdr/config.toml"
   fi
 
+  if [ -f "$DOTFILES_ROOT/karabiner/karabiner.json" ]
+  then
+    mkdir -p "$config_home/karabiner"
+    link_file "$DOTFILES_ROOT/karabiner/karabiner.json" "$config_home/karabiner/karabiner.json"
+  fi
+
+  if [ -f "$DOTFILES_ROOT/mise/config.toml" ]
+  then
+    mkdir -p "$config_home/mise"
+    link_file "$DOTFILES_ROOT/mise/config.toml" "$config_home/mise/config.toml"
+  fi
+
   if [ -d "$DOTFILES_ROOT/nvim" ]
   then
     mkdir -p "$config_home"
