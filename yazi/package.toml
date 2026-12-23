@@ -1,14 +1,14 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "2301ff8"
-hash = "56fdabc96fc1f4d53c96eb884b02a5be"
+rev = "67cefda"
+hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "f6b425a"
-hash = "14b111562c00eb1917fe3ca3ae9bb771"
+rev = "4c8d706"
+hash = "57d33c9c6107017bf8afc8df186356c5"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-latte"
-rev = "f6b425a"
-hash = "31f2ba594080bfc2a68d054101cdc5f1"
+rev = "4c8d706"
+hash = "f4044a93fcd86ac34f170f9f69d40a2"

@@ -155,6 +155,17 @@ install_config_files () {
     link_file "$DOTFILES_ROOT/herdr/config.toml" "$config_home/herdr/config.toml"
   fi
 
+  if [ -d "$DOTFILES_ROOT/herdr-app" ]
+  then
+    mkdir -p "$config_home/herdr-app/themes"
+    [ -f "$DOTFILES_ROOT/herdr-app/keys.json" ] && link_file "$DOTFILES_ROOT/herdr-app/keys.json" "$config_home/herdr-app/keys.json"
+    [ -f "$DOTFILES_ROOT/herdr-app/settings.json" ] && link_file "$DOTFILES_ROOT/herdr-app/settings.json" "$config_home/herdr-app/settings.json"
+    for theme in "$DOTFILES_ROOT/herdr-app/themes"/*.json
+    do
+      [ -f "$theme" ] && link_file "$theme" "$config_home/herdr-app/themes/$(basename "$theme")"
+    done
+  fi
+
   if [ -f "$DOTFILES_ROOT/karabiner/karabiner.json" ]
   then
     mkdir -p "$config_home/karabiner"
@@ -171,6 +182,12 @@ install_config_files () {
   then
     mkdir -p "$config_home"
     link_file "$DOTFILES_ROOT/nvim" "$config_home/nvim"
+  fi
+
+  if [ -d "$DOTFILES_ROOT/rex" ]
+  then
+    mkdir -p "$config_home"
+    link_file "$DOTFILES_ROOT/rex" "$config_home/rex"
   fi
 
   if [ -d "$DOTFILES_ROOT/yazi" ]

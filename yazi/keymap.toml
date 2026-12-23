@@ -14,11 +14,6 @@ run  = "cd ~/Documents/Ealbertos"
 desc = "Obisdian vault"
 
 [[mgr.prepend_keymap]]
-on = ["g", "s"]
-run  = "cd ~/dev/simplepractice"
-desc = "SimplePractice repo"
-
-[[mgr.prepend_keymap]]
 on = ["g", "k"]
 run  = "cd ~/.dotfiles"
 desc = "Dotfiles"
